@@ -13,66 +13,117 @@
  *     }
  * }
  */
- //Note: depth(x) == depth(y) && parent(x)!=parent(y) ==> COUSINS 
-//Using BFS:
 class Solution {
-    public boolean isCousins(TreeNode root, int x, int y)
+    //Brute Force: Using BFS
+    public boolean isCousins1(TreeNode root, int x, int y) 
     {
-        List<List<Integer>> res = new ArrayList<>();
         Queue<TreeNode> q = new LinkedList<>();
-        int depthX = -1 ,depthY = -1;
-        int parentX = -1, parentY = -1;
+        int depthX = -1,depthY = -1,parentX = -1,parentY = -1;
+
+        int level = 0;
         if(root==null)
         return false;
 
         q.offer(root);
-        int level = 0;
         while(!q.isEmpty())
         {
             int size = q.size();
             level++;
-            List<Integer> list = new ArrayList<>();
-
             for(int i=1;i<=size;i++)
             {
-                TreeNode current = q.poll();
-                list.add(current.val);
-                //get the children
-                if(current.left!=null)
+                TreeNode curr = q.poll();
+                if(curr.left!=null)
                 {
-                    if(current.left.val==x)
+                    if(curr.left.val==x)
                     {
-                        parentX = current.val;
+                        parentX = curr.val;
                         depthX = level;
                     }
-                    else if(current.left.val==y)
+                    else if(curr.left.val==y)
                     {
-                        parentY = current.val;
+                        parentY = curr.val;
                         depthY = level;
                     }
-                    q.offer(current.left);
+                    q.offer(curr.left);
                 }
-                if(current.right!=null)
+                if(curr.right!=null)
                 {
-                    if(current.right.val==x)
+                    if(curr.right.val==x)
                     {
-                        parentX = current.val;
+                        parentX = curr.val;
                         depthX = level;
                     }
-                    else if(current.right.val==y)
+                    else if(curr.right.val==y)
                     {
-                        parentY = current.val;
+                        parentY = curr.val;
                         depthY = level;
                     }
-                    q.offer(current.right);
+                    q.offer(curr.right);
                 }
             }
-            res.add(list);
-        }
+        }    
 
-        if(depthX==-1||depthY==-1||parentX==-1||parentY==-1)
+        if(parentX==-1||parentY==-1||depthX==-1||depthY==-1)
         return false;
 
-        return (depthX==depthY&&parentX!=parentY);
+        return (parentX!=parentY)&&(depthX==depthY);
+    }
+    //Optimal: Using DFS
+    private int findDepth(TreeNode node,int val,int depth)
+    {
+        if(node==null)
+        return -1;//target not found
+        if(node.val==val)
+        return depth;
+
+        int lh = findDepth(node.left,val,depth+1);
+        if(lh!=-1)
+        return lh;
+        return findDepth(node.right,val,depth+1);
+    }
+    private TreeNode findParent(TreeNode node,int val)
+    {
+        if(node==null)
+        return null;
+
+        if(node.val==val)
+        return node;
+
+        if(node.left!=null)
+        {
+            if(node.left.val==val)
+            return node;
+        }
+        if(node.right!=null)
+        {
+            if(node.right.val==val)
+            return node;
+        }
+        TreeNode leftChild = findParent(node.left,val);
+        if(leftChild!=null)
+        return leftChild;
+        return findParent(node.right,val);
+    }
+    public boolean isCousins(TreeNode root, int x, int y) 
+    {
+
+        if(root==null)
+        return false;
+
+        int xh = findDepth(root,x,0);
+        int yh = findDepth(root,y,0);
+
+        if(xh!=yh)
+        return false;
+
+        TreeNode parentX = findParent(root,x);
+        TreeNode parentY = findParent(root,y);
+        if(parentX==null||parentY==null)
+        return false;
+
+        if(parentX.val==parentY.val)
+        return false;
+
+        return true;
     }
 }
