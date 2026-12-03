@@ -13,47 +13,54 @@
  *     }
  * }
  */
- //Intuition: If height(left)-height(right)<=1 => balanced else unbalanced
+ //Brute Force: For each node find lh and rh 
+ //             And if(abs(lh-rh)<=1) => balanced 
+ //             Checked if balanced for left child and right child
 class Solution {
-    //Brute Force: Get left and right subtree height and find if balanced for every node
     private int height(TreeNode node)
     {
         if(node==null)
-        return 0;
+        {
+            return 0;
+        }
+        int lh = height(node.left);
+        int rh = height(node.right);
 
-        int left = height(node.left);
-        int right = height(node.right);
-
-        return 1+Math.max(left,right);
+        return 1+Math.max(lh,rh);//1-> curr node
     }
     public boolean isBalanced1(TreeNode root) 
     {
         if(root==null)
         return true;
 
+        //find lh
         int lh = height(root.left);
+        //find rh
         int rh = height(root.right);
 
         if(Math.abs(lh-rh)>1)
         return false;
 
-        boolean checkLeft = isBalanced(root.left);
-        boolean checkRight = isBalanced(root.right);
-
-        return checkLeft&&checkRight;
+        //check if balanced for left child
+        boolean leftBal = isBalanced(root.left);
+        //check if balanced for right child
+        boolean rightBal = isBalanced(root.right);
+        return leftBal&&rightBal;
     }
-    //Optimal: Finding if balanced and height parallely
+    //TC: O(N^2) SC:O(N)
+    //Optimal : Calculating Height along with checking if balanced or not
     public boolean isBalanced(TreeNode root) 
     {
-        return (findIfBal(root)==-1)?false:true;
+        int balancedHeight = checkBal(root);
+        return balancedHeight==-1?false:true;
     }
-    private int findIfBal(TreeNode node)
+    private int checkBal(TreeNode node)
     {
         if(node==null)
         return 0;
 
-        int lh = findIfBal(node.left);
-        int rh = findIfBal(node.right);
+        int lh = checkBal(node.left);
+        int rh = checkBal(node.right);
 
         if(Math.abs(lh-rh)>1)
         return -1;
@@ -63,4 +70,5 @@ class Solution {
 
         return 1+Math.max(lh,rh);
     }
+    //TC:O(N) SC:O(N)
 }
