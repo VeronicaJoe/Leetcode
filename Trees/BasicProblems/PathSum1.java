@@ -14,17 +14,22 @@
  * }
  */
 class Solution {
+    //Parameter(Top-Down)
     public boolean hasPathSum(TreeNode root, int targetSum) 
     {
         if(root==null)
         return false;
+
+        targetSum-=root.val;
+
         if(root.left==null&&root.right==null)
         {
-            return (targetSum==root.val)?true:false;
-        }
-        boolean left = hasPathSum(root.left,targetSum-root.val);
-        boolean right = hasPathSum(root.right,targetSum-root.val);
+            return targetSum==0;
+        }    
 
-        return left||right;
+        boolean checkLeft = hasPathSum(root.left,targetSum);
+        boolean checkRight = hasPathSum(root.right,targetSum);
+
+        return checkLeft||checkRight;
     }
 }
