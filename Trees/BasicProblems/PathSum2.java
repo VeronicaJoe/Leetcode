@@ -14,38 +14,38 @@
  * }
  */
 class Solution {
+    //parameterized (top down)
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) 
     {
         List<List<Integer>> res = new ArrayList<>();
-        findPaths(root,targetSum,new ArrayList<>(),res);
-        return res;    
+        findPathSum(root,targetSum,new ArrayList<>(),res);
+        return res;
     }
-    private void findPaths(TreeNode node,int target,List<Integer> list,List<List<Integer>> res)
+    private void findPathSum(TreeNode node,int target,List<Integer> list,List<List<Integer>> res)
     {
         if(node==null)
         return;
 
-        //add to list
+        target-=node.val;
         list.add(node.val);
         if(node.left==null&&node.right==null)
         {
-            if(target==node.val)
+            if(target==0)
             {
-
-                //add to res path
                 res.add(new ArrayList<>(list));
-                //remove from list
-                list.remove(list.size()-1);
-                return;
             }
+            //BACKTRACK
+            //Leaf removal undoes the leaf's addition.
+            target+=node.val;
+            //undo for list/array
+            list.remove(list.size()-1);
+            return;
         }
 
-        //left and right
+        findPathSum(node.left,target,list,res);
+        findPathSum(node.right,target,list,res);
 
-        findPaths(node.left,target-node.val,list,res);
-        findPaths(node.right,target-node.val,list,res);
-
-        //backtrack - remove the last inserted in the list
+        //Removal after recursive calls undoes the current non-leaf node's addition.
         list.remove(list.size()-1);
     }
 }
