@@ -14,47 +14,51 @@
  * }
  */
 class Solution {
-    //Brute Force: For each node find lh and rh
-    //              Max(sum(lh+rh))
-    int diameter = 0;
-    public int diameterOfBinaryTree1(TreeNode root) 
-    {
-        findHeight(root);
-        return diameter;
-    }
-    private int findHeight(TreeNode node)
+    //Brute Force:
+    //SC: O(H) TC: O(N)^2
+    private int findDepth(TreeNode node)
     {
         if(node==null)
-        {
-            return 0;
-        }
-        int lh = findHeight(node.left);
-        int rh = findHeight(node.right);
+        return 0;
 
-        diameter = Math.max(diameter,lh+rh);
+        int lh =findDepth(node.left);
+        int rh =findDepth(node.right);
+
         return 1+Math.max(lh,rh);
     }
-    //TC: O(NXN) 
-    //SC: O(H) - height of tree - recursive stack
+    public int diameterOfBinaryTree1(TreeNode root) 
+    {
+        if(root==null)
+        return 0;
+
+        int ld = findDepth(root.left);
+        int rd = findDepth(root.right);
+
+        int leftDiameter = diameterOfBinaryTree1(root.left);
+        int rightDiameter = diameterOfBinaryTree1(root.right);
+        return Math.max(ld+rd,Math.max(leftDiameter,rightDiameter));
+    }
+    //Optimal:
+    //SC: O(H) TC: O(N)
+    //Return + Global Answer
+    //Calculate height -> return 
+    //Diameter maintained -> global answer
     public int diameterOfBinaryTree(TreeNode root) 
     {
         int[] diameter = new int[1];
-        diameter[0] = 0;
-        calculateHeight(root,diameter);
+        height(root,diameter);
         return diameter[0];
     }
-    private int calculateHeight(TreeNode node,int[] diameter)
+    private int height(TreeNode node,int[] diameter)
     {
         if(node==null)
-        {
-            return 0;
-        }
+        return 0;
 
-        int lh = calculateHeight(node.left,diameter);
-        int rh = calculateHeight(node.right,diameter);
+        int lh = height(node.left,diameter);
+        int rh = height(node.right,diameter);
 
         diameter[0]=Math.max(diameter[0],lh+rh);
+
         return 1+Math.max(lh,rh);
     }
-
 }
