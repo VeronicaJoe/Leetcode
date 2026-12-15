@@ -23,6 +23,7 @@ class Solution {
     }
     //Optimal:
     //       Using Sliding Window - Variable
+    //       We continue shrinking the window as long as sum >= target because we want to find the smallest possible valid subarray.
     public int minSubArrayLen(int target, int[] nums) 
     {
         int n = nums.length, left = 0, right = 0;
