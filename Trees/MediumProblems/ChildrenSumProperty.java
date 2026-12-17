@@ -12,7 +12,7 @@ class Node{
 
 class Solution {
     //Iterative Approach: Using Level Order Traversal
-    public boolean isSumProperty(Node root)
+    public boolean isSumProperty1(Node root)
     {
         //  code here
         if(root==null)
@@ -43,5 +43,30 @@ class Solution {
             }
         }
         return true;
+    }
+    //Recursive Approach(Top-Down Approach)
+    //                  1) Null Check
+    //                  2) Leaf Node Check
+    //                  3) Children Sum Property Check 
+    //                  4) Recursively check for left and right subtree
+    public boolean isSumProperty(Node root)
+    {
+        if(root==null)
+        return true;
+        
+        if(root.left==null&&root.right==null)
+        return true;
+        
+        int leftVal  = root.left==null?0:root.left.data;
+        int rightVal  = root.right==null?0:root.right.data;
+        
+        int sum = leftVal+rightVal;
+        if(sum!=root.data)
+        return false;
+        
+        boolean leftSubtree = isSumProperty(root.left);
+        boolean rightSubtree = isSumProperty(root.right);
+        
+        return leftSubtree&&rightSubtree;
     }
 }
