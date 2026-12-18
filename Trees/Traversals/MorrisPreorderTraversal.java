@@ -14,48 +14,6 @@
  * }
  */
 class Solution {
-    public List<Integer> preorderTraversal1(TreeNode root) 
-    {
-        List<Integer> res = new ArrayList<>();
-        traverse(root,res);
-        return res;    
-    }
-    private void traverse(TreeNode node,List<Integer> res)
-    {
-        if(node==null)
-        return;
-
-        //root -> left -> right
-        res.add(node.val);
-        traverse(node.left,res);
-        traverse(node.right,res);
-    }
-    //Iterative: root - left - right
-    //DS: Stack: root - right - left (becoz LIFO unline Queue)
-    public List<Integer> preorderTraversal2(TreeNode root)
-    {
-        List<Integer> list = new ArrayList<>();
-        Deque<TreeNode> st = new ArrayDeque<>();
-
-        if(root==null)
-        return list;
-
-        st.push(root);
-        while(!st.isEmpty())
-        {
-            TreeNode curr = st.pop();
-            list.add(curr.val);
-            if(curr.right!=null)
-            {
-                st.push(curr.right);
-            }
-            if(curr.left!=null)
-            {
-                st.push(curr.left);
-            }
-        }
-        return list;
-    } 
     //Morris Traversal:
     //                  If left node is null: add the curr to list and move to right
     //                  Else:
