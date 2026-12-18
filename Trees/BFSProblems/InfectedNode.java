@@ -13,20 +13,15 @@
  *     }
  * }
  */
-
-//NOTE: outer while checks whether the queue is empty before processing a level.
-//But the if (!q.isEmpty()) checks whether the queue is empty after processing the entire level.
-
 class Solution {
     public int amountOfTime(TreeNode root, int start) {
         if (root == null)
             return 0;
         //Step 1: Precompute child -> parent map by performing DFS/BFS
         Map<TreeNode, TreeNode> parentMap = new HashMap<>();
-        getParentMap1(root, parentMap);
+        TreeNode startNode = getParentMapAndStartNode(root, parentMap,start);
         //Step 2: Find the start node
         int mins = 0;
-        TreeNode startNode = findStartNode(root, start);
         if (startNode == null)
             return mins;
         //Step 3: Perform BFS from start node, maintain queue and set(infected nodes)
@@ -96,16 +91,18 @@ class Solution {
         getParentMap1(root.right, map);
     }
 
-    private void getParentMap(TreeNode root, Map<TreeNode, TreeNode> map) {
+    private TreeNode getParentMapAndStartNode(TreeNode root, Map<TreeNode, TreeNode> map,int start) {
         if (root == null)
-            return;
+            return null;
 
         Queue<TreeNode> q = new LinkedList<>();
         q.offer(root);
         map.put(root, null);
-
+        TreeNode startNode = null;
         while (!q.isEmpty()) {
             TreeNode parent = q.poll();
+            if(parent.val==start)
+            startNode = parent;
             if (parent.left != null) {
                 q.offer(parent.left);
                 map.put(parent.left, parent);
@@ -115,5 +112,6 @@ class Solution {
                 map.put(parent.right, parent);
             }
         }
+        return startNode;
     }
 }
