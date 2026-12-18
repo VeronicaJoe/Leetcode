@@ -13,6 +13,10 @@
  *     }
  * }
  */
+
+//NOTE: outer while checks whether the queue is empty before processing a level.
+//But the if (!q.isEmpty()) checks whether the queue is empty after processing the entire level.
+
 class Solution {
     public int amountOfTime(TreeNode root, int start) {
         if (root == null)
