@@ -29,6 +29,7 @@ class Solution {
         if(root==null)
         return 0;
 
+        // If a subtree contributes a negative sum, we ignore it.
         int left = Math.max(0,dfs(root.left,maxi));
         int right = Math.max(0,dfs(root.right,maxi));
 
@@ -36,4 +37,6 @@ class Solution {
 
         return root.val+Math.max(left,right);
     }
+    // - TC: O(N)
+    // - SC: O(H)
 }
