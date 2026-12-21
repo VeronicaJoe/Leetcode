@@ -64,13 +64,14 @@ class Solution1 {
         dfs(node.right, list);
     }
 }
+// - TC: O(N + M)
+// - Auxiliary SC: O(N + M)
 
 class Solution {
     class BSTIterator {
         Stack<TreeNode> st;
 
-        public BSTIterator(TreeNode node,Stack<TreeNode> st) {
-            this.st = st;
+        public BSTIterator(TreeNode node) {
             st = new Stack<>();
             //add the curr node
             pushAll(node);
@@ -97,23 +98,25 @@ class Solution {
         {
             return !st.isEmpty();
         }
+        public int peek()
+        {
+            return st.peek().val;
+        }
     }
 
     public List<Integer> getAllElements(TreeNode root1, TreeNode root2) 
     {
-        Stack<TreeNode> st1 = new Stack<>();
-        Stack<TreeNode> st2 = new Stack<>();
-        BSTIterator it1 = new BSTIterator(root1,st1);
-        BSTIterator it2 = new BSTIterator(root2,st2);
+        BSTIterator it1 = new BSTIterator(root1);
+        BSTIterator it2 = new BSTIterator(root2);
 
         List<Integer> res = new ArrayList<>();
-        while(!st1.isEmpty()&&!st2.isEmpty())
+        while(it1.hasNext()&&it2.hasNext())
         {
-            if(st1.peek().val<st2.peek().val)
+            if(it1.peek()<it2.peek())
             {
                 res.add(it1.next());
             }
-            else if(st1.peek().val>st2.peek().val)
+            else if(it1.peek()>it2.peek())
             {
                 res.add(it2.next());
             }
@@ -123,14 +126,16 @@ class Solution {
                 res.add(it2.next());
             }
         }
-        while(!st1.isEmpty())
+        while(it1.hasNext())
         {
             res.add(it1.next());
         }
-        while(!st2.isEmpty())
+        while(it2.hasNext())
         {
             res.add(it2.next());
         }
         return res;
     }
+    // TC = O(N+M)
+    //Auxiliary SC = O(H1+H2)
 }
