@@ -13,30 +13,30 @@
  *     }
  * }
  */
- //Approach: Using DFS
- //          Maintain maxi = maxLeft+root+maxRight
- //          Return => single sided path root+max(l,r)
+ //Cases handled:
+ //             1. Integer.MIN_VALUE and not 0 becoz for eg: only 1 node with value -5 this 0 will overwrite but I need -5 as an ans
+ //             2. If leftSubTree/rightSubtree return a negative value = 0
+ //             3. Maintain global - maxPathSum
+ //             4. Return single sided path
 class Solution {
-    public int maxPathSum(TreeNode root)
-    {
-        int[] maxi = new int[1];
-        maxi[0] = Integer.MIN_VALUE;
-        dfs(root,maxi);
-        return maxi[0];    
+    public int maxPathSum(TreeNode root) {
+        int[] maxPath = new int[1];
+        maxPath[0] = Integer.MIN_VALUE;
+
+        getPathSum(root,maxPath);
+        return maxPath[0];
     }
-    private int dfs(TreeNode root,int[] maxi)
+    //Perform Postorder
+    private int getPathSum(TreeNode root,int[] maxPath)
     {
         if(root==null)
         return 0;
+        //Calc Math Path sum: left+curr.val+right
+        int left = Math.max(0,getPathSum(root.left,maxPath));
+        int right = Math.max(0,getPathSum(root.right,maxPath));
 
-        // If a subtree contributes a negative sum, we ignore it.
-        int left = Math.max(0,dfs(root.left,maxi));
-        int right = Math.max(0,dfs(root.right,maxi));
-
-        maxi[0] = Math.max(maxi[0],left+root.val+right);
-
+        maxPath[0] = Math.max(maxPath[0],left+root.val+right);
+        //Return: single sided path
         return root.val+Math.max(left,right);
     }
-    // - TC: O(N)
-    // - SC: O(H)
 }
